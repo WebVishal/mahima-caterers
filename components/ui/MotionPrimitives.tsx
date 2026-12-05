@@ -15,12 +15,12 @@ interface RevealProps {
   once?: boolean;
 }
 
-const directionInitialMap: Record<RevealDirection, string> = {
-  up: "opacity-0 translate-y-7",
-  down: "opacity-0 -translate-y-7",
-  left: "opacity-0 translate-x-7",
-  right: "opacity-0 -translate-x-7",
-  scale: "opacity-0 scale-95",
+const directionOffsetMap: Record<RevealDirection, string> = {
+  up: "opacity-0 translate-y-5",
+  down: "opacity-0 -translate-y-5",
+  left: "opacity-0 translate-x-5",
+  right: "opacity-0 -translate-x-5",
+  scale: "opacity-0 scale-[0.97]",
   fade: "opacity-0",
 };
 
@@ -38,36 +38,42 @@ export function Reveal({
   className,
   direction = "up",
   delay = 0,
-  duration = 700,
+  duration = 600,
   once = true,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  // Start visible in SSR HTML for crawlability, LCP, and zero-JS fallback
+  const [phase, setPhase] = useState<"visible" | "hidden">("visible");
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
-    // Immediately show if reduced motion is preferred or IntersectionObserver unavailable
     if (
-      typeof window !== "undefined" &&
-      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        !("IntersectionObserver" in window))
+      typeof window === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
     ) {
-      setIsVisible(true);
+      setPhase("visible");
       return;
+    }
+
+    const rect = node.getBoundingClientRect();
+    // Only animate elements that are currently below the viewport fold
+    if (rect.top > window.innerHeight * 0.96) {
+      setPhase("hidden");
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true);
+          setPhase("visible");
           if (once) observer.unobserve(node);
         } else if (!once) {
-          setIsVisible(false);
+          setPhase("hidden");
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
     );
 
     observer.observe(node);
@@ -84,9 +90,9 @@ export function Reveal({
       }}
       className={cn(
         "transition-all will-change-transform",
-        isVisible
+        phase === "visible"
           ? directionVisibleMap[direction]
-          : directionInitialMap[direction],
+          : directionOffsetMap[direction],
         className
       )}
     >
@@ -318,7 +324,7 @@ export function AnimatedStat({ value, suffix = "+", label }: AnimatedStatProps) 
       ([entry]) => {
         if (entry.isIntersecting && !hasAnimated) {
           setHasAnimated(true);
-          const duration = 1200;
+          const duration = 1100;
           const start = performance.now();
           const step = (now: number) => {
             const progress = Math.min((now - start) / duration, 1);
@@ -339,9 +345,9 @@ export function AnimatedStat({ value, suffix = "+", label }: AnimatedStatProps) 
 
   return (
     <div ref={ref} className="text-center">
-      <div className="font-serif text-3xl sm:text-4xl font-semibold text-burgundy-800">
+      <div className="font-serif text-3xl sm:text-4xl font-semibold text-maroon-900">
         {display}
-        <span className="text-champagne-500">{suffix}</span>
+        <span className="text-marigold-600">{suffix}</span>
       </div>
       <div className="mt-1 text-xs sm:text-sm font-medium uppercase tracking-wider text-ink-500">
         {label}

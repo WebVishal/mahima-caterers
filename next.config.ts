@@ -1,18 +1,27 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   reactStrictMode: true,
-  env:{
-    //GOOGLE_APP_API_KEY: process.env.GOOGLE_APP_API_KEY,
-  },
+  trailingSlash: false,
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: '**',
-        port: ''
-      }
-    ]
-  }
+        protocol: "https",
+        hostname: "**",
+        port: "",
+      },
+    ],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/home",
+        destination: "/",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

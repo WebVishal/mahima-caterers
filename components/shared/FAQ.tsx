@@ -4,39 +4,7 @@ import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
 import { cn } from "@/lib/utils";
-
-const FAQ_ITEMS = [
-  {
-    question:
-      "How early should we book Mahima Caterers for our wedding dates?",
-    answer:
-      "For peak Indian wedding months (November to March and auspicious saaya dates), we recommend reserving 4 to 8 months in advance so we can lock in your preferred chefs, floral teams, and venue dates. We also accommodate intimate functions on shorter notice based on availability.",
-  },
-  {
-    question:
-      "Do you handle both wedding catering and complete mandap & venue decoration?",
-    answer:
-      "Yes. We offer seamless combined planning covering multi-cuisine catering, live food counters, traditional welcome torans, Haldi-Mehndi-Sangeet themes, mandap and stage decoration, lighting, and complete guest hospitality under one cohesive team.",
-  },
-  {
-    question:
-      "Can you prepare pure vegetarian, Jain, Marwari, and global fusion menus?",
-    answer:
-      "Absolutely. We operate dedicated pure-vegetarian and strict Jain kitchens (no onion/garlic) alongside royal Rajasthani, North Indian, South Indian, Mughlai, Continental, and Pan-Asian live counters tailored to your family traditions.",
-  },
-  {
-    question:
-      "Do you organize destination weddings at heritage palaces outside Jaipur?",
-    answer:
-      "Yes. While our studio and main kitchen are in Jaipur, our destination wedding team regularly orchestrates celebrations at heritage palaces, forts, and luxury resorts across Udaipur, Jodhpur, Pushkar, Ranthambore, and nearby cities.",
-  },
-  {
-    question:
-      "How do menu tasting sessions and decor moodboards work?",
-    answer:
-      "Once you share your event dates and guest count, we schedule a consultation at our Jaipur atelier to review floral swatches, mandap concepts, and lighting plans, followed by a curated culinary tasting with our head chefs.",
-  },
-];
+import { HOMEPAGE_FAQS } from "@/lib/wedding-data";
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -58,7 +26,7 @@ const FAQ = () => {
         </Reveal>
 
         <div className="mt-12 space-y-4">
-          {FAQ_ITEMS.map((item, idx) => {
+          {HOMEPAGE_FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <Reveal key={item.question} direction="up" delay={idx * 60}>

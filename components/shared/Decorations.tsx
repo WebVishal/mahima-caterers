@@ -1,7 +1,6 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import {
   Reveal,
@@ -13,10 +12,12 @@ const DECOR_COLLECTIONS = [
   {
     title: "Traditional Mandap & Torans",
     tag: "Rajasthani Heritage",
+    href: "/mandap-decoration",
+    cta: "Explore Mandap Decor",
     tagTone: "bg-marigold-100/95 text-maroon-900 border-marigold-300",
     image: "/images/decor-royal-entrance.jpg",
     imageAlt:
-      "Indian wedding entrance gate adorned with marigold and mogra torans, brass diyas, and floral rangoli",
+      "Indian wedding entrance gate adorned with marigold and mogra torans, brass diyas, and floral rangoli in Jaipur",
     description:
       "Auspicious wedding welcome arches, marigold & mogra garlands, carved wooden pillars, brass diyas, and petal rangolis.",
     items: [
@@ -28,6 +29,8 @@ const DECOR_COLLECTIONS = [
   {
     title: "Mughal & Modern Reception Stages",
     tag: "Royal Luxury",
+    href: "/wedding-decoration",
+    cta: "Explore Wedding Decoration",
     tagTone: "bg-rani-100/95 text-rani-600 border-rani-200",
     image: "/images/decor-reception-stage.jpg",
     imageAlt:
@@ -43,6 +46,8 @@ const DECOR_COLLECTIONS = [
   {
     title: "Haldi, Mehndi & Sangeet Worlds",
     tag: "Theme Based",
+    href: "/sangeet-decoration",
+    cta: "Explore Sangeet & Mehndi",
     tagTone: "bg-emerald-100/95 text-emerald-800 border-emerald-200",
     image: "/images/function-sangeet-stage.jpg",
     imageAlt:
@@ -110,7 +115,7 @@ const Decorations = () => {
             <Reveal
               key={style.title}
               direction="up"
-              delay={idx * 100}
+              delay={idx * 90}
               className="h-full"
             >
               <TiltCard
@@ -141,7 +146,7 @@ const Decorations = () => {
                     {style.description}
                   </p>
 
-                  <ul className="mt-auto space-y-2.5 pt-4 border-t border-champagne-200">
+                  <ul className="mt-auto space-y-2.5 pt-4 border-t border-champagne-200 mb-5">
                     {style.items.map((item) => (
                       <li
                         key={item}
@@ -152,13 +157,20 @@ const Decorations = () => {
                       </li>
                     ))}
                   </ul>
+
+                  <Link
+                    href={style.href}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-sindoor-600 hover:text-maroon-900 transition-colors"
+                  >
+                    <span>{style.cta}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </TiltCard>
             </Reveal>
           ))}
         </div>
 
-        {/* 4-Step Decoration Process */}
         <div className="mt-20 sm:mt-24">
           <Reveal direction="up">
             <div className="text-center max-w-xl mx-auto mb-12">
@@ -179,7 +191,7 @@ const Decorations = () => {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               {PROCESS_STEPS.map((item, idx) => (
-                <Reveal key={item.step} direction="up" delay={idx * 90}>
+                <Reveal key={item.step} direction="up" delay={idx * 80}>
                   <div className="relative h-full rounded-3xl border border-champagne-300/80 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                     <div
                       className={`relative z-10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 shadow-sm font-serif text-xl font-bold ${item.tint}`}
@@ -199,15 +211,15 @@ const Decorations = () => {
           </div>
         </div>
 
-        <Reveal direction="up" delay={160}>
+        <Reveal direction="up" delay={150}>
           <div className="mt-14 text-center">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="group inline-flex items-center gap-2.5 rounded-full bg-maroon-900 px-8 py-4 text-sm font-semibold tracking-wide text-ivory-50 border border-champagne-400/60 shadow-royal transition-all duration-300 hover:bg-sindoor-700 hover:-translate-y-0.5"
             >
               <span>Discuss Your Mandap &amp; Decor</span>
               <ArrowRight className="h-4 w-4 text-marigold-300 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+            </Link>
           </div>
         </Reveal>
       </div>

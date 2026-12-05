@@ -1,8 +1,8 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowRight,
   Check,
   ChefHat,
   Crown,
@@ -67,7 +67,7 @@ const AboutUs = () => {
               />
             </Reveal>
 
-            <Reveal direction="up" delay={110}>
+            <Reveal direction="up" delay={100}>
               <div className="grid grid-cols-3 gap-4 rounded-2xl border-2 border-champagne-300/80 bg-white p-5 sm:p-6 shadow-sm">
                 <AnimatedStat value={20} suffix="+" label="Years Heritage" />
                 <div className="border-x border-champagne-200 px-2">
@@ -77,7 +77,7 @@ const AboutUs = () => {
               </div>
             </Reveal>
 
-            <Reveal direction="up" delay={180}>
+            <Reveal direction="up" delay={160}>
               <ul className="space-y-3.5">
                 {SIGNATURE_PROMISES.map((item) => (
                   <li key={item} className="flex items-start gap-3.5">
@@ -91,17 +91,26 @@ const AboutUs = () => {
                 ))}
               </ul>
             </Reveal>
+
+            <div>
+              <Link
+                href="/about"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-maroon-900 hover:text-sindoor-700 transition-colors"
+              >
+                <span>Read Our Full Jaipur Story</span>
+                <ArrowRight className="h-4 w-4 text-marigold-600 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
 
           {/* Right Layered Visual & 4 Pillars */}
           <div className="lg:col-span-6">
-            <Reveal direction="scale" delay={140}>
+            <Reveal direction="scale" delay={120}>
               <div className="relative rounded-[2rem] border-2 border-champagne-300/90 bg-ivory-100/80 p-5 sm:p-7 shadow-royal">
-                {/* Royal Indian Banquet Photography */}
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl mb-6 border border-champagne-300">
                   <Image
                     src="/images/about-royal-feast.jpg"
-                    alt="Traditional Rajasthani wedding banquet display with brass vessels, saffron sweets, and diyas"
+                    alt="Traditional Rajasthani wedding banquet display with brass vessels, saffron sweets, and glowing diyas in Jaipur"
                     fill
                     sizes="(max-width: 1024px) 92vw, 540px"
                     className="object-cover transition-transform duration-700 hover:scale-105"
@@ -117,7 +126,6 @@ const AboutUs = () => {
                   </div>
                 </div>
 
-                {/* 2x2 Interactive Pillar Grid */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   {HERITAGE_PILLARS.map((pillar) => {
                     const Icon = pillar.icon;

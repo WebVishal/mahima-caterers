@@ -1,5 +1,13 @@
-import Home from "../page";
+import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 
-export default function HomePage() {
-  return <Home />;
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default function HomeRedirectPage() {
+  redirect("/");
 }

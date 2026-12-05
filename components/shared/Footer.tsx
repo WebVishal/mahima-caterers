@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone, X } from "lucide-react";
 import { ToranGarland } from "@/components/ui/IndianMotifs";
 
@@ -70,54 +71,52 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Explore Pages */}
           <div>
             <h4 className="font-serif text-xl font-bold text-marigold-300 mb-4">
               Explore Atelier
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: "Home", href: "#hero" },
-                { label: "Our Heritage", href: "#about" },
-                { label: "Catering Services", href: "#services" },
-                { label: "Wedding Functions", href: "#functions" },
-                { label: "Wedding Packages", href: "#wedding" },
-                { label: "Portfolio Gallery", href: "#gallery" },
-                { label: "FAQs", href: "#faq" },
+                { label: "Home", href: "/" },
+                { label: "About Our Company", href: "/about" },
+                { label: "Wedding Planner Jaipur", href: "/wedding-planner-jaipur" },
+                { label: "Destination Weddings", href: "/destination-weddings" },
+                { label: "Wedding Gallery", href: "/gallery" },
+                { label: "Contact & Enquiry", href: "/contact" },
               ].map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-ivory-200/80 hover:text-marigold-300 transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Indian Wedding Functions */}
+          {/* Wedding & Decor Pages */}
           <div>
             <h4 className="font-serif text-xl font-bold text-marigold-300 mb-4">
-              Wedding Functions
+              Decoration &amp; Functions
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: "Haldi & Mehndi Utsav", href: "#functions" },
-                { label: "Sangeet & Cocktail Stage", href: "#functions" },
-                { label: "Mandap & Varmala Decor", href: "#decorations" },
-                { label: "Royal Wedding Catering", href: "#services" },
-                { label: "Palace Reception Styling", href: "#wedding" },
-                { label: "Client Testimonials", href: "#testimonials" },
+                { label: "Indian Wedding Decoration", href: "/wedding-decoration" },
+                { label: "Mandap Decoration", href: "/mandap-decoration" },
+                { label: "Haldi Ceremony Decor", href: "/haldi-decoration" },
+                { label: "Mehndi Ceremony Decor", href: "/mehndi-decoration" },
+                { label: "Sangeet Night Stage", href: "/sangeet-decoration" },
               ].map((link) => (
-                <li key={link.label}>
-                  <a
+                <li key={link.href}>
+                  <Link
                     href={link.href}
                     className="text-ivory-200/80 hover:text-marigold-300 transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -182,7 +181,6 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Policy Modal */}
       {policyModal && (
         <div
           role="dialog"

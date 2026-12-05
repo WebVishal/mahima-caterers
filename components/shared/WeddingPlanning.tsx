@@ -1,7 +1,6 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   CalendarHeart,
@@ -16,6 +15,7 @@ import {
   SectionHeading,
   TiltCard,
 } from "@/components/ui/MotionPrimitives";
+import { PackageSelectButton } from "@/components/shared/PackageSelectButton";
 import { cn } from "@/lib/utils";
 
 const PLANNING_PILLARS = [
@@ -113,17 +113,6 @@ const PACKAGES = [
 ];
 
 const WeddingPlanning = () => {
-  const handleSelectPackage = (packageName: string) => {
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("mahima:select-package", { detail: packageName })
-      );
-      document
-        .getElementById("contact")
-        ?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section
       id="wedding"
@@ -140,7 +129,6 @@ const WeddingPlanning = () => {
           />
         </Reveal>
 
-        {/* 3 Planning Pillars */}
         <div className="mt-14 grid md:grid-cols-3 gap-6 lg:gap-8">
           {PLANNING_PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
@@ -164,15 +152,14 @@ const WeddingPlanning = () => {
           })}
         </div>
 
-        {/* Royal Palace Destination & Popular Themes Feature Banner */}
-        <Reveal direction="up" delay={120}>
+        <Reveal direction="up" delay={110}>
           <div className="mt-14 rounded-[2rem] border-2 border-champagne-300 bg-white p-5 sm:p-8 shadow-royal">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-champagne-300">
                   <Image
                     src="/images/venue-jaipur-palace.jpg"
-                    alt="Jaipur heritage sandstone palace courtyard prepared for a royal Indian destination wedding"
+                    alt="Jaipur Rajasthan heritage sandstone palace courtyard styled for a royal destination wedding"
                     fill
                     sizes="(max-width: 1024px) 92vw, 560px"
                     className="object-cover transition-transform duration-700 hover:scale-105"
@@ -213,12 +200,19 @@ const WeddingPlanning = () => {
                     </div>
                   ))}
                 </div>
+
+                <Link
+                  href="/destination-weddings"
+                  className="group inline-flex items-center gap-2 text-sm font-semibold text-maroon-900 hover:text-sindoor-700 transition-colors"
+                >
+                  <span>Explore Rajasthan Destination Weddings</span>
+                  <ArrowRight className="h-4 w-4 text-marigold-600 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
               </div>
             </div>
           </div>
         </Reveal>
 
-        {/* Wedding Packages */}
         <div className="mt-20 sm:mt-24">
           <Reveal direction="up">
             <div className="text-center max-w-xl mx-auto mb-12">
@@ -240,7 +234,7 @@ const WeddingPlanning = () => {
               <Reveal
                 key={pkg.id}
                 direction="up"
-                delay={idx * 100}
+                delay={idx * 90}
                 className="h-full"
               >
                 <TiltCard
@@ -319,19 +313,11 @@ const WeddingPlanning = () => {
                     ))}
                   </ul>
 
-                  <button
-                    type="button"
-                    onClick={() => handleSelectPackage(pkg.id)}
-                    className={cn(
-                      "group mt-auto w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-6 text-sm font-semibold tracking-wide transition-all duration-300",
-                      pkg.featured
-                        ? "bg-marigold-400 text-maroon-950 hover:bg-marigold-300 shadow-champagne"
-                        : "bg-maroon-900 text-ivory-50 hover:bg-sindoor-700"
-                    )}
-                  >
-                    <span>Get {pkg.name} Quote</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </button>
+                  <PackageSelectButton
+                    packageId={pkg.id}
+                    label={`Get ${pkg.name} Quote`}
+                    featured={pkg.featured}
+                  />
                 </TiltCard>
               </Reveal>
             ))}

@@ -9,92 +9,9 @@ import {
   TiltCard,
 } from "@/components/ui/MotionPrimitives";
 import { cn } from "@/lib/utils";
+import { GALLERY_PHOTOS, type GalleryPhotoItem } from "@/lib/wedding-data";
 
-type Category = "all" | "wedding" | "rituals" | "decor" | "food";
-
-interface GalleryItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  category: Exclude<Category, "all">;
-  categoryLabel: string;
-  image: string;
-}
-
-const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: "bridal-chadar",
-    title: "Phoolon Ki Chadar Bridal Entry",
-    subtitle: "Crimson & antique-gold lehenga under fresh jasmine canopy",
-    category: "wedding",
-    categoryLabel: "Weddings",
-    image: "/images/gallery-bridal-entry.jpg",
-  },
-  {
-    id: "varmala-moment",
-    title: "Royal Varmala Exchange",
-    subtitle: "Fresh marigold & rose garlands beneath courtyard fairy lights",
-    category: "wedding",
-    categoryLabel: "Weddings",
-    image: "/images/hero-couple-varmala.jpg",
-  },
-  {
-    id: "courtyard-mandap",
-    title: "Sandstone Palace Mandap",
-    subtitle: "Carved jharokha arches & glowing brass chandeliers at twilight",
-    category: "wedding",
-    categoryLabel: "Weddings",
-    image: "/images/hero-royal-mandap.jpg",
-  },
-  {
-    id: "haldi-courtyard",
-    title: "Sunlit Marigold Haldi Utsav",
-    subtitle: "Cascading yellow marigold curtains & brass urli petal bowls",
-    category: "rituals",
-    categoryLabel: "Haldi & Mehndi",
-    image: "/images/service-haldi-celebration.jpg",
-  },
-  {
-    id: "mehndi-lounge",
-    title: "Rani-Pink & Emerald Mehndi Lounge",
-    subtitle: "Colorful Rajasthani bolsters, diwan seating & floral bells",
-    category: "rituals",
-    categoryLabel: "Haldi & Mehndi",
-    image: "/images/function-mehndi-decor.jpg",
-  },
-  {
-    id: "entrance-toran",
-    title: "Grand Baraat Welcome Toran",
-    subtitle: "Mogra jasmine & marigold gate with diyas and petal rangoli",
-    category: "decor",
-    categoryLabel: "Stages & Decor",
-    image: "/images/decor-royal-entrance.jpg",
-  },
-  {
-    id: "sangeet-night",
-    title: "Mughal-Arched Sangeet Stage",
-    subtitle: "Deep maroon florals, spotlights & open-air palace dance floor",
-    category: "decor",
-    categoryLabel: "Stages & Decor",
-    image: "/images/function-sangeet-stage.jpg",
-  },
-  {
-    id: "reception-jharokha",
-    title: "Mughal Reception Stage",
-    subtitle: "Antique gold jharokha backdrop & lush blush-crimson floral wall",
-    category: "decor",
-    categoryLabel: "Stages & Decor",
-    image: "/images/decor-reception-stage.jpg",
-  },
-  {
-    id: "shahi-catering",
-    title: "Shahi Daawat Live Counter",
-    subtitle: "Hammered brass lagan pots, silver platters & master chefs",
-    category: "food",
-    categoryLabel: "Shahi Catering",
-    image: "/images/service-wedding-catering.jpg",
-  },
-];
+type Category = "all" | GalleryPhotoItem["category"];
 
 const FILTERS: { key: Category; label: string }[] = [
   { key: "all", label: "All Celebrations" },
@@ -104,14 +21,14 @@ const FILTERS: { key: Category; label: string }[] = [
   { key: "food", label: "Shahi Catering" },
 ];
 
-const Gallery = () => {
+const Gallery = ({ hideHeading = false }: { hideHeading?: boolean }) => {
   const [activeFilter, setActiveFilter] = useState<Category>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredItems =
     activeFilter === "all"
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
+      ? GALLERY_PHOTOS
+      : GALLERY_PHOTOS.filter((item) => item.category === activeFilter);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -149,22 +66,26 @@ const Gallery = () => {
       className="relative py-20 sm:py-24 lg:py-28 bg-ivory-100/80 border-y border-champagne-300/70"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal direction="up">
-          <SectionHeading
-            eyebrow="Wedding Portfolio"
-            devanagariAccent="विवाह झलकियाँ"
-            scriptAccent="Moments We've Created"
-            title="Authentic Indian Wedding Gallery"
-            subtitle="Step inside real-world inspired Indian wedding rituals, floral mandaps, vibrant Haldi-Mehndi lounges, and royal feasts."
-          />
-        </Reveal>
+        {!hideHeading && (
+          <Reveal direction="up">
+            <SectionHeading
+              eyebrow="Wedding Portfolio"
+              devanagariAccent="विवाह झलकियाँ"
+              scriptAccent="Moments We've Created"
+              title="Authentic Indian Wedding Gallery"
+              subtitle="Step inside real-world inspired Indian wedding rituals, floral mandaps, vibrant Haldi-Mehndi lounges, and royal feasts."
+            />
+          </Reveal>
+        )}
 
-        {/* Filter Tabs */}
-        <Reveal direction="up" delay={100}>
+        <Reveal direction="up" delay={80}>
           <div
             role="tablist"
             aria-label="Filter wedding gallery by category"
-            className="mt-10 flex flex-wrap justify-center gap-2.5 sm:gap-3"
+            className={cn(
+              "flex flex-wrap justify-center gap-2.5 sm:gap-3",
+              hideHeading ? "mt-2" : "mt-10"
+            )}
           >
             {FILTERS.map((filter) => {
               const isSelected = activeFilter === filter.key;
@@ -192,10 +113,9 @@ const Gallery = () => {
           </div>
         </Reveal>
 
-        {/* Gallery Grid */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {filteredItems.map((item, idx) => (
-            <Reveal key={item.id} direction="scale" delay={idx * 60}>
+            <Reveal key={item.id} direction="scale" delay={idx * 50}>
               <TiltCard intensity={5} className="rounded-3xl">
                 <button
                   type="button"
@@ -206,7 +126,7 @@ const Gallery = () => {
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
                     <Image
                       src={item.image}
-                      alt={item.title}
+                      alt={item.alt}
                       fill
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -236,7 +156,6 @@ const Gallery = () => {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
       {activeItem && lightboxIndex !== null && (
         <div
           role="dialog"
@@ -261,7 +180,7 @@ const Gallery = () => {
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-ivory-200">
               <Image
                 src={activeItem.image}
-                alt={activeItem.title}
+                alt={activeItem.alt}
                 fill
                 sizes="(max-width: 1024px) 95vw, 880px"
                 className="object-cover"

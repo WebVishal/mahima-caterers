@@ -1,7 +1,6 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   Briefcase,
@@ -26,9 +25,11 @@ const CORE_SERVICES = [
     badge: "Shahi Daawat",
     badgeTone: "bg-marigold-100 text-maroon-900 border-marigold-300",
     icon: UtensilsCrossed,
+    href: "/wedding-planner-jaipur",
+    ctaLabel: "Explore Wedding Planning",
     image: "/images/service-wedding-catering.jpg",
     imageAlt:
-      "Indian wedding live catering counter with brass lagan pots and marigold garlands",
+      "Indian wedding live catering counter with brass lagan pots and fresh marigold garlands in Jaipur",
     description:
       "Authentic Rajasthani, North Indian, Jain, and global culinary spreads served with traditional warmth and live theatrical counters.",
     features: [
@@ -42,9 +43,11 @@ const CORE_SERVICES = [
     badge: "Executive Hospitality",
     badgeTone: "bg-emerald-100 text-emerald-800 border-emerald-200",
     icon: Briefcase,
+    href: "/destination-weddings",
+    ctaLabel: "Explore Palace Venues",
     image: "/images/service-corporate-gala.jpg",
     imageAlt:
-      "Indian heritage palace ballroom arranged for a formal corporate gala dinner",
+      "Indian heritage palace ballroom arranged for a formal corporate gala dinner in Rajasthan",
     description:
       "Poised catering and refined venue styling for leadership summits, cultural banquets, and formal institutional dinners.",
     features: [
@@ -54,15 +57,17 @@ const CORE_SERVICES = [
     ],
   },
   {
-    title: "Traditional Celebrations",
+    title: "Haldi, Mehndi & Celebrations",
     badge: "Utsav & Rituals",
     badgeTone: "bg-rani-100 text-rani-600 border-rani-200",
     icon: PartyPopper,
+    href: "/haldi-decoration",
+    ctaLabel: "Explore Haldi & Ritual Decor",
     image: "/images/service-haldi-celebration.jpg",
     imageAlt:
-      "Vibrant Indian Haldi courtyard with yellow marigold curtains and brass urlis",
+      "Vibrant Indian Haldi ceremony courtyard with yellow marigold curtains and brass urlis",
     description:
-      "Colorful catering and decor for Haldi mornings, Mehndi brunches, anniversaries, milestone birthdays, and family pujas.",
+      "Colorful catering and floral decor for Haldi mornings, Mehndi brunches, anniversaries, milestone birthdays, and family pujas.",
     features: [
       "Theme-coordinated ritual menus",
       "Festive mithai & floral display counters",
@@ -72,16 +77,56 @@ const CORE_SERVICES = [
 ];
 
 const PLANNING_CAPABILITIES = [
-  { label: "Complete Wedding Planning", icon: Sparkles },
-  { label: "Wedding Theme Design", icon: Flower2 },
-  { label: "Floral & Mandap Decoration", icon: Flower2 },
-  { label: "Stage & Entrance Torans", icon: Sparkles },
-  { label: "Venue Decoration", icon: Compass },
-  { label: "Lighting & Sound", icon: LampCeiling },
-  { label: "Wedding Catering", icon: UtensilsCrossed },
-  { label: "Guest Management", icon: Users },
-  { label: "Traditional Welcome & Tilak", icon: Sparkles },
-  { label: "Destination Wedding Planning", icon: Compass },
+  {
+    label: "Complete Wedding Planning",
+    href: "/wedding-planner-jaipur",
+    icon: Sparkles,
+  },
+  {
+    label: "Wedding Theme Design",
+    href: "/wedding-decoration",
+    icon: Flower2,
+  },
+  {
+    label: "Floral & Mandap Decoration",
+    href: "/mandap-decoration",
+    icon: Flower2,
+  },
+  {
+    label: "Haldi Ceremony Decoration",
+    href: "/haldi-decoration",
+    icon: Sparkles,
+  },
+  {
+    label: "Mehndi Ceremony Styling",
+    href: "/mehndi-decoration",
+    icon: Compass,
+  },
+  {
+    label: "Sangeet Stage & Lighting",
+    href: "/sangeet-decoration",
+    icon: LampCeiling,
+  },
+  {
+    label: "Royal Wedding Catering",
+    href: "/wedding-planner-jaipur",
+    icon: UtensilsCrossed,
+  },
+  {
+    label: "Guest Hospitality",
+    href: "/about",
+    icon: Users,
+  },
+  {
+    label: "Traditional Welcome & Torans",
+    href: "/wedding-decoration",
+    icon: Sparkles,
+  },
+  {
+    label: "Destination Weddings Rajasthan",
+    href: "/destination-weddings",
+    icon: Compass,
+  },
 ];
 
 const Services = () => {
@@ -101,7 +146,6 @@ const Services = () => {
           />
         </Reveal>
 
-        {/* 3 Core Service Cards */}
         <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {CORE_SERVICES.map((service, index) => {
             const Icon = service.icon;
@@ -109,7 +153,7 @@ const Services = () => {
               <Reveal
                 key={service.title}
                 direction="up"
-                delay={index * 100}
+                delay={index * 90}
                 className="h-full"
               >
                 <TiltCard
@@ -146,7 +190,7 @@ const Services = () => {
                       {service.description}
                     </p>
 
-                    <ul className="mt-auto space-y-2.5 pt-4 border-t border-champagne-200">
+                    <ul className="mt-auto space-y-2.5 pt-4 border-t border-champagne-200 mb-5">
                       {service.features.map((feat) => (
                         <li
                           key={feat}
@@ -157,6 +201,14 @@ const Services = () => {
                         </li>
                       ))}
                     </ul>
+
+                    <Link
+                      href={service.href}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-sindoor-600 hover:text-maroon-900 transition-colors"
+                    >
+                      <span>{service.ctaLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </TiltCard>
               </Reveal>
@@ -164,8 +216,7 @@ const Services = () => {
           })}
         </div>
 
-        {/* Complete 10-Point Indian Wedding Planning & Design Capabilities */}
-        <Reveal direction="up" delay={140}>
+        <Reveal direction="up" delay={130}>
           <div className="mt-14 rounded-3xl border border-champagne-300/80 bg-white/95 p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-champagne-200">
               <div>
@@ -176,26 +227,27 @@ const Services = () => {
                   Wedding Design, Planning &amp; Hospitality Services
                 </h3>
               </div>
-              <a
-                href="#contact"
+              <Link
+                href="/contact"
                 className="group inline-flex items-center gap-2 rounded-full bg-maroon-900 px-6 py-3 text-xs sm:text-sm font-semibold text-ivory-50 border border-champagne-400/50 hover:bg-sindoor-700 transition-colors self-start md:self-auto"
               >
                 <span>Request Custom Proposal</span>
                 <ArrowRight className="h-4 w-4 text-marigold-300 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {PLANNING_CAPABILITIES.map((cap) => {
                 const Icon = cap.icon;
                 return (
-                  <div
+                  <Link
                     key={cap.label}
-                    className="flex items-center gap-2.5 rounded-xl border border-champagne-200/80 bg-ivory-50/70 px-3.5 py-3 text-xs sm:text-sm font-medium text-ink-700 transition-colors hover:border-marigold-400 hover:bg-marigold-50/50"
+                    href={cap.href}
+                    className="flex items-center gap-2.5 rounded-xl border border-champagne-200/80 bg-ivory-50/70 px-3.5 py-3 text-xs sm:text-sm font-medium text-ink-700 transition-colors hover:border-marigold-400 hover:bg-marigold-50/60 hover:text-maroon-900"
                   >
                     <Icon className="h-4 w-4 shrink-0 text-sindoor-600" />
                     <span>{cap.label}</span>
-                  </div>
+                  </Link>
                 );
               })}
             </div>
