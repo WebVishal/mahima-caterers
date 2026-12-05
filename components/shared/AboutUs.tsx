@@ -1,124 +1,154 @@
-import React from 'react'
-import Services from './Services'
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import {
+  Check,
+  ChefHat,
+  Crown,
+  Flower2,
+  HeartHandshake,
+} from "lucide-react";
+import {
+  AnimatedStat,
+  Reveal,
+  SectionHeading,
+  TiltCard,
+} from "@/components/ui/MotionPrimitives";
+
+const HERITAGE_PILLARS = [
+  {
+    icon: Crown,
+    title: "Shubh Vivah Specialists",
+    description: "End-to-end choreography for multi-day Indian weddings.",
+    tone: "bg-sindoor-500/10 text-sindoor-600 border-sindoor-500/20",
+  },
+  {
+    icon: ChefHat,
+    title: "Shahi Daawat Menus",
+    description: "Authentic Marwari, Mughlai, Punjabi & global live kitchens.",
+    tone: "bg-marigold-100 text-marigold-600 border-marigold-200",
+  },
+  {
+    icon: Flower2,
+    title: "Mandap & Floral Art",
+    description: "Fresh marigold, mogra, rose torans & carved jharokhas.",
+    tone: "bg-rani-100 text-rani-600 border-rani-200",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Atithi Devo Bhava",
+    description: "Gracious family-first service for every single guest.",
+    tone: "bg-emerald-100 text-emerald-700 border-emerald-200",
+  },
+];
+
+const SIGNATURE_PROMISES = [
+  "Master Halwais, Maharaj Chefs & Regional Culinary Artisans",
+  "Bespoke Pre-Wedding Menu Tastings & Pure Vegetarian / Jain Kitchens",
+  "Hand-Strung Fresh Marigold, Rose & Jasmine Floral Installations",
+];
 
 const AboutUs = () => {
-    return (
-        <div>
-            {/* Our Story */}
-            <div id="root">
-                <section id="about" className="py-20 bg-white">
-                    <div className="max-w-7xl mx-auto px-4">
-                        <div className="grid md:grid-cols-2 gap-12 items-center">
-                            <div className="space-y-6">
-                                <div className="inline-block">
-                                    <span className="text-amber-500 font-semibold">About Us</span>
-                                    <div className="h-1 w-20 bg-amber-500 mt-1"></div>
-                                </div>
+  return (
+    <section id="about" className="relative py-20 sm:py-24 lg:py-28 bg-ivory-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left Narrative */}
+          <div className="lg:col-span-6 space-y-7">
+            <Reveal direction="up">
+              <SectionHeading
+                align="left"
+                eyebrow="Our Heritage"
+                devanagariAccent="परंपरा और भव्यता"
+                scriptAccent="Twenty-Five Years of Royal Hospitality"
+                title="Crafting Indian Wedding Excellence Since 2000"
+                subtitle="Rooted in Jaipur's royal hospitality traditions, Mahima Caterers brings over two decades of expertise in heirloom Indian wedding feasts, ornate mandap decor, and seamless celebration planning."
+              />
+            </Reveal>
 
-                                <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 animate__animated animate__fadeInUp">
-                                    Crafting Culinary Excellence Since 2000
-                                </h2>
+            <Reveal direction="up" delay={110}>
+              <div className="grid grid-cols-3 gap-4 rounded-2xl border-2 border-champagne-300/80 bg-white p-5 sm:p-6 shadow-sm">
+                <AnimatedStat value={20} suffix="+" label="Years Heritage" />
+                <div className="border-x border-champagne-200 px-2">
+                  <AnimatedStat value={1000} suffix="+" label="Weddings & Events" />
+                </div>
+                <AnimatedStat value={50} suffix="+" label="Artisans & Chefs" />
+              </div>
+            </Reveal>
 
-                                <p className="text-neutral-600 leading-relaxed animate__animated animate__fadeInUp">
-                                    At Mahima Caterers, we bring over 20 years of expertise in creating memorable dining experiences. Our
-                                    passion for food and dedication to quality has made us one of the most trusted catering services for
-                                    weddings and special events.
-                                </p>
+            <Reveal direction="up" delay={180}>
+              <ul className="space-y-3.5">
+                {SIGNATURE_PROMISES.map((item) => (
+                  <li key={item} className="flex items-start gap-3.5">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
+                      <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                    </span>
+                    <span className="text-sm sm:text-base font-medium text-ink-700 leading-snug">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
 
-                                <div className="grid grid-cols-3 gap-4 py-6 animate__animated animate__fadeInUp">
-                                    <div className="text-center">
-                                        <div className="text-3xl font-bold text-amber-500">20+</div>
-                                        <div className="text-sm text-neutral-600">Years Experience</div>
-                                    </div>
-                                    <div className="text-center">
-                                        <div className="text-3xl font-bold text-amber-500">1000+</div>
-                                        <div className="text-sm text-neutral-600">Events Served</div>
-                                    </div>
-                                    <div className="text-center">
-                                        <div className="text-3xl font-bold text-amber-500">50+</div>
-                                        <div className="text-sm text-neutral-600">Team Members</div>
-                                    </div>
-                                </div>
+          {/* Right Layered Visual & 4 Pillars */}
+          <div className="lg:col-span-6">
+            <Reveal direction="scale" delay={140}>
+              <div className="relative rounded-[2rem] border-2 border-champagne-300/90 bg-ivory-100/80 p-5 sm:p-7 shadow-royal">
+                {/* Royal Indian Banquet Photography */}
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl mb-6 border border-champagne-300">
+                  <Image
+                    src="/images/about-royal-feast.jpg"
+                    alt="Traditional Rajasthani wedding banquet display with brass vessels, saffron sweets, and diyas"
+                    fill
+                    sizes="(max-width: 1024px) 92vw, 540px"
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-ivory-50">
+                    <span className="font-script text-2xl text-marigold-300">
+                      Jaipur Haveli Craft
+                    </span>
+                    <span className="rounded-full bg-maroon-900/80 border border-champagne-300/50 backdrop-blur-md px-3 py-1 text-[11px] font-semibold tracking-wider uppercase text-champagne-100">
+                      Est. 2000
+                    </span>
+                  </div>
+                </div>
 
-                                <div className="space-y-4">
-                                    <div className="flex items-center space-x-3 animate__animated animate__fadeInUp">
-                                        <div className="bg-amber-500 rounded-full p-1">
-                                            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                            </svg>
-                                        </div>
-                                        <span className="text-neutral-700">Professional Chef Team</span>
-                                    </div>
-                                    <div className="flex items-center space-x-3 animate__animated animate__fadeInUp">
-                                        <div className="bg-amber-500 rounded-full p-1">
-                                            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                            </svg>
-                                        </div>
-                                        <span className="text-neutral-700">Customized Menu Options</span>
-                                    </div>
-                                    <div className="flex items-center space-x-3 animate__animated animate__fadeInUp">
-                                        <div className="bg-amber-500 rounded-full p-1">
-                                            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                            </svg>
-                                        </div>
-                                        <span className="text-neutral-700">Quality Ingredients</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="relative animate__animated animate__fadeInRight">
-                                <div className="bg-amber-500/10 rounded-lg p-8">
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div className="space-y-4">
-                                            <div className="bg-white p-6 rounded-lg shadow-lg">
-                                                <svg className="w-8 h-8 text-amber-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z">
-                                                    </path>
-                                                </svg>
-                                                <h3 className="font-semibold">Wedding Specialists</h3>
-                                            </div>
-                                            <div className="bg-white p-6 rounded-lg shadow-lg">
-                                                <svg className="w-8 h-8 text-amber-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
-                                                    </path>
-                                                </svg>
-                                                <h3 className="font-semibold">Custom Menus</h3>
-                                            </div>
-                                        </div>
-                                        <div className="space-y-4 mt-8">
-                                            <div className="bg-white p-6 rounded-lg shadow-lg">
-                                                <svg className="w-8 h-8 text-amber-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z">
-                                                    </path>
-                                                </svg>
-                                                <h3 className="font-semibold">Premium Service</h3>
-                                            </div>
-                                            <div className="bg-white p-6 rounded-lg shadow-lg">
-                                                <svg className="w-8 h-8 text-amber-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
-                                                    </path>
-                                                </svg>
-                                                <h3 className="font-semibold">Event Planning</h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                {/* 2x2 Interactive Pillar Grid */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {HERITAGE_PILLARS.map((pillar) => {
+                    const Icon = pillar.icon;
+                    return (
+                      <TiltCard
+                        key={pillar.title}
+                        intensity={6}
+                        className="h-full rounded-2xl border border-champagne-200 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md"
+                      >
+                        <div
+                          className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border ${pillar.tone}`}
+                        >
+                          <Icon className="h-5 w-5" />
                         </div>
-                    </div>
-                </section>
-            </div>
-            {/* Our Services */}
-            <div className='our-services'>
-                <Services />
-            </div>
+                        <h3 className="font-serif text-lg font-bold text-ink-900">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-1 text-xs sm:text-sm text-ink-500 leading-relaxed">
+                          {pillar.description}
+                        </p>
+                      </TiltCard>
+                    );
+                  })}
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
-    )
-}
-export default AboutUs
+      </div>
+    </section>
+  );
+};
+
+export default AboutUs;

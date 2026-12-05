@@ -1,121 +1,237 @@
-import React from 'react'
-import Image from 'next/image'
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import {
+  ArrowDown,
+  ArrowRight,
+  Award,
+  MessageCircle,
+  UtensilsCrossed,
+} from "lucide-react";
+import { Reveal, TiltCard } from "@/components/ui/MotionPrimitives";
+import {
+  FloatingPetals,
+  KalashIcon,
+  MandalaWatermark,
+  ToranGarland,
+} from "@/components/ui/IndianMotifs";
 
 const HeroSection = () => {
-    return ( <div id="root">
-            <section id="hero" className="relative h-screen bg-neutral-900">
-                <div className="absolute inset-0 opacity-20" id="el-khiozz63">
-                    <div
-                        className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,#ffffff33_1px,transparent_0)] [background-size:40px_40px]"
-                        id="el-y5skz761">
-                        </div>
+  return (
+    <section
+      id="hero"
+      className="relative min-h-[calc(100vh-1rem)] pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 royal-ivory-canvas overflow-hidden flex items-center"
+    >
+      {/* Subtle Rajasthani lattice & Mandala watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 royal-lattice-pattern opacity-45"
+      />
+      <MandalaWatermark className="absolute -top-16 -right-20 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] opacity-60" />
+      <MandalaWatermark className="hidden lg:block absolute -bottom-28 -left-24 w-[380px] h-[380px] opacity-40" />
+
+      {/* Subtle floating marigold & rose petals */}
+      <FloatingPetals />
+
+      {/* Decorative top marigold toran accent */}
+      <div className="absolute top-[64px] sm:top-[68px] inset-x-0 z-10 opacity-85">
+        <ToranGarland />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Editorial Narrative */}
+          <div className="lg:col-span-6 text-center lg:text-left">
+            <Reveal direction="up" delay={40}>
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-champagne-400/70 bg-white/85 backdrop-blur-sm px-4 py-1.5 shadow-sm mb-5">
+                <KalashIcon className="h-4 w-4 text-sindoor-600" />
+                <span className="font-devanagari text-xs font-semibold text-sindoor-600">
+                  शुभ विवाह
+                </span>
+                <span className="h-3 w-px bg-champagne-300" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-maroon-900">
+                  Jaipur Royal Weddings &bull; Est. 2000
+                </span>
+              </div>
+            </Reveal>
+
+            <Reveal direction="up" delay={110}>
+              <p className="font-script text-3xl sm:text-4xl text-rani-600 mb-1.5">
+                Tradition Woven in Gold &amp; Marigold
+              </p>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] font-bold text-ink-900 tracking-tight leading-[1.08]">
+                <span className="text-maroon-900">Royal Indian</span>{" "}
+                Weddings, Mandaps &amp;{" "}
+                <span className="italic font-semibold text-champagne-600">
+                  Shahi
+                </span>{" "}
+                Feasts
+              </h1>
+            </Reveal>
+
+            <Reveal direction="up" delay={190}>
+              <p className="mt-5 text-base sm:text-lg text-ink-500 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                From sunlit Haldi courtyards and colorful Mehndi lounges to
+                grand Rajasthani palace mandaps and heirloom wedding banquets,
+                Mahima Caterers crafts sacred celebrations filled with warmth and
+                grandeur.
+              </p>
+            </Reveal>
+
+            <Reveal direction="up" delay={260}>
+              <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                <a
+                  href="#contact"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-maroon-900 px-7 py-4 text-sm font-semibold tracking-wide text-ivory-50 border border-champagne-400/70 shadow-royal transition-all duration-300 hover:bg-sindoor-700 hover:-translate-y-0.5 hover:shadow-royal-lg"
+                >
+                  <span>Book Wedding Consultation</span>
+                  <ArrowRight className="h-4 w-4 text-marigold-300 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+
+                <a
+                  href="#functions"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-champagne-400 bg-white/90 backdrop-blur-sm px-7 py-4 text-sm font-semibold tracking-wide text-maroon-900 transition-all duration-300 hover:bg-marigold-50 hover:border-sindoor-600/50 hover:-translate-y-0.5"
+                >
+                  <span>Explore Wedding Functions</span>
+                </a>
+
+                <a
+                  href="https://wa.me/919785267056"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-emerald-700/30 bg-emerald-50/90 px-5 py-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>WhatsApp Us</span>
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal direction="up" delay={330}>
+              <div className="mt-10 grid grid-cols-2 gap-4 max-w-lg mx-auto lg:mx-0">
+                <div className="rounded-2xl border border-champagne-300/80 bg-white/85 backdrop-blur-sm p-4 text-left shadow-sm transition-all duration-300 hover:border-marigold-400 hover:shadow-md">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-marigold-100 text-marigold-600 border border-marigold-200">
+                      <UtensilsCrossed className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h2 className="font-serif text-base font-bold text-ink-900">
+                        Shahi Daawat Catering
+                      </h2>
+                      <p className="text-xs text-ink-500">
+                        Marwari, Mughlai &amp; live counters
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="relative max-w-7xl mx-auto px-4 h-full flex items-center" id="el-zgq5r2tw">
-                    <div className="w-full md:w-1/2 text-white pt-20" id="el-98pisim1">
-                        <h1 className="text-4xl md:text-6xl font-bold mb-6 animate__animated animate__fadeInUp" id="el-98wymnkt">
-                            <span className="text-amber-500" id="el-ae5jd9wy">Elegant Catering</span> for Your Special Moments
-                        </h1>
+                <div className="rounded-2xl border border-champagne-300/80 bg-white/85 backdrop-blur-sm p-4 text-left shadow-sm transition-all duration-300 hover:border-sindoor-500/50 hover:shadow-md">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rani-100 text-rani-600 border border-rani-200">
+                      <Award className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h2 className="font-serif text-base font-bold text-ink-900">
+                        1,000+ Shubh Vivah
+                      </h2>
+                      <p className="text-xs text-ink-500">
+                        20+ years in Jaipur &amp; Rajasthan
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
 
-                        <p className="text-lg md:text-xl mb-8 text-gray-300 animate__animated animate__fadeInUp animate__delay-1s"
-                            id="el-amxtembg">
-                            Creating unforgettable culinary experiences for weddings and special events with passion and excellence.
-                        </p>
+          {/* Right Layered Jharokha Indian Wedding Visual */}
+          <div className="lg:col-span-6">
+            <Reveal direction="scale" delay={160}>
+              <div className="relative mx-auto max-w-lg lg:max-w-none pb-8 sm:pb-12 lg:pb-8">
+                {/* Outer Royal Champagne Ornamental Arch */}
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -inset-3 rounded-3xl jharokha-arch border-2 border-champagne-400/60 bg-gradient-to-br from-marigold-100/40 via-transparent to-rani-100/40 rotate-1 pointer-events-none"
+                />
 
-                        <div className="flex gap-4 animate__animated animate__fadeInUp animate__delay-2s" id="el-lz7pnw9o">
-                            <a href="#contact"
-                                className="bg-amber-500 hover:bg-amber-600 text-black font-semibold px-8 py-3 rounded-full transition-all transform hover:scale-105"
-                                id="el-slq4lnsn">
-                                Book Now
-                            </a>
-                            <a href="#services"
-                                className="border-2 border-amber-500 text-amber-500 hover:bg-amber-500 hover:text-black font-semibold px-8 py-3 rounded-full transition-all transform hover:scale-105"
-                                id="el-5pp3kmpz">
-                                Our Services
-                            </a>
-                        </div>
+                <TiltCard
+                  intensity={5}
+                  className="relative rounded-3xl jharokha-arch border-2 border-champagne-400 bg-white p-2.5 sm:p-3 shadow-royal-lg"
+                >
+                  <div className="relative aspect-[4/3.6] sm:aspect-[4/3.5] w-full overflow-hidden jharokha-arch">
+                    <Image
+                      src="/images/hero-royal-mandap.jpg"
+                      alt="Grand Rajasthani heritage courtyard mandap adorned with red roses, marigold garlands, and brass chandeliers"
+                      fill
+                      priority
+                      sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 580px"
+                      className="object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/65 via-transparent to-transparent" />
 
-                        <div className="mt-12 flex gap-6 animate__animated animate__fadeInUp animate__delay-3s" id="el-byzxqtvr">
-                            <div className="bg-neutral-800/50 backdrop-blur-sm p-4 rounded-lg" id="el-ryy5fjmo">
-                                <h3 className="text-amber-500 font-semibold" id="el-7eyxrovu">Premium Quality</h3>
-                                <p className="text-sm text-gray-400" id="el-0d8dqb8d">Finest ingredients</p>
-                            </div>
-                            <div className="bg-neutral-800/50 backdrop-blur-sm p-4 rounded-lg" id="el-9dgrko99">
-                                <h3 className="text-amber-500 font-semibold" id="el-mjfyvvmd">Expert Chefs</h3>
-                                <p className="text-sm text-gray-400" id="el-tztq1zp9">Professional team</p>
-                            </div>
-                        </div>
+                    {/* Top Floating Crest */}
+                    <div className="absolute top-5 right-5 rounded-2xl border border-champagne-300/60 bg-ivory-50/92 backdrop-blur-md px-4 py-2 shadow-lg animate-float-gentle">
+                      <p className="font-devanagari text-[11px] font-semibold text-sindoor-600">
+                        शाही मंडप एवं सज्जा
+                      </p>
+                      <p className="font-serif text-sm sm:text-base font-bold text-maroon-900">
+                        Royal Mandap Atelier
+                      </p>
                     </div>
 
-                    <div className="hidden md:block w-1/2 relative h-full" id="el-snkkfc8i">
-                        <div className="relative w-full h-full" id="el-svxro7iq">
-                            <div className="absolute -top-20 -left-20 w-40 h-40 bg-amber-500/20 rounded-full blur-3xl animate-pulse"
-                                id="el-dv13iwvb"></div>
-                            <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-amber-500/20 rounded-full blur-3xl animate-pulse"
-                                id="el-0gdwabtb"></div>
-
-                            <div className="absolute inset-0 animate__animated animate__fadeIn animate__delay-1s">
-                                <Image
-                                    src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-                                    alt="Elegant Catering Presentation"
-                                    width={800}
-                                    height={200}
-                                    className="w-full h-full object-cover rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-500"/>
-                            </div>
-
-                            <div
-                                className="absolute top-10 -right-5 bg-white/10 backdrop-blur-lg p-4 rounded-xl animate__animated animate__fadeInRight animate__delay-2s">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"                                          
-                                            >
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <p className="text-white font-semibold">100% Satisfaction</p>
-                                        <p className="text-gray-300 text-sm">Guaranteed Service</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                className="absolute bottom-10 -left-5 bg-white/10 backdrop-blur-lg p-4 rounded-xl animate__animated animate__fadeInLeft animate__delay-3s">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                          >
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <p className="text-white font-semibold">Custom Menus</p>
-                                        <p className="text-gray-300 text-sm">Tailored for You</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    {/* Bottom Caption */}
+                    <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-[260px] rounded-2xl border border-champagne-300/35 bg-maroon-950/78 backdrop-blur-md p-4 text-ivory-50">
+                      <p className="font-script text-2xl text-marigold-300 leading-none">
+                        Palace Celebrations
+                      </p>
+                      <p className="mt-1 text-xs text-ivory-100/90">
+                        Marigold torans, jharokha arches &amp; royal catering
+                        across Jaipur.
+                      </p>
                     </div>
-                </div>
+                  </div>
+                </TiltCard>
 
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce" id="el-wggzw7hv">
-                    <svg className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="el-fvazly3r"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                            id="el-vaj14vr6"></path>
-                    </svg>
+                {/* Overlapping Couple Varmala Card */}
+                <div className="hidden sm:block absolute -bottom-2 -left-4 lg:-left-8 w-44 md:w-48 rounded-2xl border-2 border-champagne-400 bg-white p-2 shadow-royal animate-float-slow">
+                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-xl">
+                    <Image
+                      src="/images/hero-couple-varmala.jpg"
+                      alt="Indian bride in crimson bridal lehenga and groom in ivory sherwani during varmala ceremony"
+                      fill
+                      sizes="210px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="px-1.5 pt-2 pb-1">
+                    <p className="font-serif text-sm font-bold text-maroon-900">
+                      Varmala &amp; Pheras
+                    </p>
+                    <p className="text-[11px] text-ink-500">
+                      Sacred rituals, styled with love
+                    </p>
+                  </div>
                 </div>
-            </section>
+              </div>
+            </Reveal>
+          </div>
         </div>
-    )
-}
-export default HeroSection
+
+        {/* Scroll Prompt */}
+        <div className="mt-10 hidden sm:flex justify-center">
+          <a
+            href="#about"
+            aria-label="Scroll to Our Heritage"
+            className="inline-flex flex-col items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-ink-500 hover:text-maroon-900 transition-colors"
+          >
+            <span>Discover Our Heritage</span>
+            <ArrowDown className="h-4 w-4 text-marigold-600 animate-bounce" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HeroSection;

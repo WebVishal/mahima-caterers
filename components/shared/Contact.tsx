@@ -1,147 +1,485 @@
-import React from 'react'
+"use client";
 
-const Contact = () => {
+import React, { useEffect, useState } from "react";
+import {
+  CheckCircle2,
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Send,
+  Sparkles,
+} from "lucide-react";
+import { Reveal, SectionHeading } from "@/components/ui/MotionPrimitives";
 
-    // document.getElementById('contactForm').addEventListener('submit', function (e) {
-    //     e.preventDefault();
-    //     // Add your form submission logic here
-    //     alert('Thank you for your message. We will get back to you soon!');
-    //     this.reset();
-    // });
-
-    return (
-        <div>
-
-            <div id="root">
-                <section id="contact" className="py-20 bg-white">
-                    <div className="max-w-7xl mx-auto px-4" id="el-y3keu73j">
-                        <div className="text-center mb-16" id="el-lpwq77fq">
-                            <span className="text-amber-500 font-semibold" id="el-pzyzhzrx">Contact Us</span>
-                            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mt-2 animate__animated animate__fadeInUp"
-                                id="el-4yksu0gh">
-                                Get In Touch
-                            </h2>
-                            <div className="h-1 w-20 bg-amber-500 mx-auto mt-4" id="el-o6fckbsq"></div>
-                        </div>
-
-                        <div className="grid md:grid-cols-2 gap-12" id="el-4t7kx4hn">
-                            <div className="space-y-8" id="el-nqzvzyzu">
-                                <div className="animate__animated animate__fadeInLeft" id="el-csf0yuay">
-                                    <h3 className="text-2xl font-semibold mb-4" id="el-91yv0lkl">Let&apos;s Plan Your Event</h3>
-                                    <p className="text-neutral-600 mb-6" id="el-zq6ru3wb">
-                                        We&apos;d love to hear from you. Reach out to us for any queries about our services.
-                                    </p>
-                                </div>
-
-                                <div className="space-y-6" id="el-d56e18le">
-                                    <div className="flex items-start space-x-4 animate__animated animate__fadeInLeft" id="el-m4geumlw">
-                                        <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center flex-shrink-0"
-                                            id="el-kyqow60t">
-                                            <svg className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                                id="el-2civkk7r">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                                                    id="el-ahyimuuc"></path>
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" id="el-r7mrvme3"></path>
-                                            </svg>
-                                        </div>
-                                        <div id="el-xoc16jk6">
-                                            <h4 className="font-semibold mb-1" id="el-hcx6bysg">Address</h4>
-                                            <p className="text-neutral-600" id="el-zjmpjyr8">Shop No B57, Ambedkar Nagar, Imli Phatak, Tonk Phatak, Jaipur, Rajasthan 302015</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-start space-x-4 animate__animated animate__fadeInLeft" id="el-13j937zx">
-                                        <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center flex-shrink-0"
-                                            id="el-hu3cgx8h">
-                                            <svg className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                                id="el-d8lup82w">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                                                    id="el-h1rw8q1w"></path>
-                                            </svg>
-                                        </div>
-                                        <div id="el-67hbh6qc">
-                                            <h4 className="font-semibold mb-1" id="el-y0lz6d4t">Phone</h4>
-                                            <p className="text-neutral-600" id="el-s5ffdh7s">+91+919785267056</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-start space-x-4 animate__animated animate__fadeInLeft" id="el-gerg70ip">
-                                        <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center flex-shrink-0"
-                                            id="el-2wa7yrzp">
-                                            <svg className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                                id="el-063u79xq">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                                                    id="el-qbqg2euf"></path>
-                                            </svg>
-                                        </div>
-                                        <div id="el-ewkdvo67">
-                                            <h4 className="font-semibold mb-1" id="el-dul8qore">Email</h4>
-                                            <p className="text-neutral-600" id="el-td7xjg96">info@mahimacaterers.com</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="bg-neutral-50 p-8 rounded-xl animate__animated animate__fadeInRight" id="el-77iw98ae">
-                                <form id="contactForm" className="space-y-6">
-                                    <div id="el-3qz43bbo">
-                                        <label className="block text-sm font-medium text-neutral-700 mb-1" id="el-r0jn6hrt">Name</label>
-                                        <input type="text"
-                                            className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                                            required id="el-gdt4fvcp" />
-                                    </div>
-
-                                    <div id="el-gcg2to5h">
-                                        <label className="block text-sm font-medium text-neutral-700 mb-1" id="el-uei58ix5">Email</label>
-                                        <input type="email"
-                                            className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                                            required id="el-o0cv26um" />
-                                    </div>
-
-                                    <div id="el-cvi5ckj5">
-                                        <label className="block text-sm font-medium text-neutral-700 mb-1" id="el-i6nympxd">Phone</label>
-                                        <input type="tel"
-                                            className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                                            required id="el-tdzh3ffh" />
-                                    </div>
-
-                                    <div id="el-tmr77ja4">
-                                        <label className="block text-sm font-medium text-neutral-700 mb-1" id="el-f75f9sdz">Event Type</label>
-                                        <select
-                                            className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                                            required id="el-7k8gucc5">
-                                            <option value="" id="el-fua487zm">Select Event Type</option>
-                                            <option value="wedding" id="el-bg2l5i1d">Wedding</option>
-                                            <option value="corporate" id="el-650mvj6a">Corporate Event</option>
-                                            <option value="birthday" id="el-0n8qo8p7">Birthday Party</option>
-                                            <option value="other" id="el-qa878ton">Other</option>
-                                        </select>
-                                    </div>
-
-                                    <div id="el-zzz67tzm" className="">
-                                        <label className="block text-sm font-medium text-neutral-700 mb-1" id="el-5chtgaqb">Message</label>
-                                        <textarea rows={4}
-                                            className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-                                            required id="el-d0zkmy60"></textarea>
-                                    </div>
-
-                                    <button type="submit"
-                                        className="w-full bg-amber-500 text-white py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors"
-                                        id="el-taqzagw4">
-                                        Send Message
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </div>
-    )
+interface FormState {
+  name: string;
+  email: string;
+  phone: string;
+  eventType: string;
+  packageInterest: string;
+  guestCount: string;
+  eventDate: string;
+  message: string;
 }
 
-export default Contact
+const INITIAL_FORM: FormState = {
+  name: "",
+  email: "",
+  phone: "",
+  eventType: "",
+  packageInterest: "",
+  guestCount: "",
+  eventDate: "",
+  message: "",
+};
+
+const Contact = () => {
+  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const handlePackageSelect = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      const pkg = customEvent.detail;
+      if (pkg) {
+        setSubmitted(false);
+        setForm((prev) => ({
+          ...prev,
+          eventType: "wedding",
+          packageInterest: pkg,
+          message:
+            prev.message ||
+            `Namaste! We would like to request a wedding consultation and quote for the ${pkg}.`,
+        }));
+      }
+    };
+
+    const handleFunctionSelect = (event: Event) => {
+      const customEvent = event as CustomEvent<{
+        eventType: string;
+        label: string;
+      }>;
+      const detail = customEvent.detail;
+      if (detail) {
+        setSubmitted(false);
+        setForm((prev) => ({
+          ...prev,
+          eventType: detail.eventType,
+          message: `Namaste! We are planning our ${detail.label} and would love to discuss floral decor, mandap styling, and catering options.`,
+        }));
+      }
+    };
+
+    window.addEventListener("mahima:select-package", handlePackageSelect);
+    window.addEventListener("mahima:select-function", handleFunctionSelect);
+    return () => {
+      window.removeEventListener("mahima:select-package", handlePackageSelect);
+      window.removeEventListener(
+        "mahima:select-function",
+        handleFunctionSelect
+      );
+    };
+  }, []);
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setTimeout(() => {
+      setSubmitting(false);
+      setSubmitted(true);
+    }, 450);
+  };
+
+  const whatsappText = encodeURIComponent(
+    `Namaste Mahima Caterers! I am ${
+      form.name || "inquiring about a wedding/event"
+    }${form.eventDate ? ` on ${form.eventDate}` : ""}${
+      form.packageInterest ? ` (${form.packageInterest})` : ""
+    }. Please share consultation availability.`
+  );
+
+  return (
+    <section
+      id="contact"
+      className="relative py-20 sm:py-24 lg:py-28 bg-ivory-50"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal direction="up">
+          <SectionHeading
+            eyebrow="Reserve Your Muhurat"
+            devanagariAccent="संपर्क एवं परामर्श"
+            scriptAccent="Begin Your Celebration"
+            title="Wedding & Event Enquiry"
+            subtitle="Share your wedding dates, functions, and estimated guests—our Jaipur planners will prepare a tailored catering & decor proposal."
+          />
+        </Reveal>
+
+        <div className="mt-14 grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left Royal Maroon Concierge Card */}
+          <Reveal direction="left" className="lg:col-span-5">
+            <div className="relative h-full flex flex-col justify-between rounded-3xl bg-maroon-900 text-ivory-50 p-7 sm:p-9 border-2 border-champagne-400/60 shadow-royal-lg overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-marigold-400/15 blur-2xl"
+              />
+
+              <div className="relative z-10">
+                <p className="font-script text-3xl text-marigold-300 mb-1">
+                  Namaste &amp; Welcome
+                </p>
+                <h3 className="font-serif text-3xl font-bold text-ivory-50">
+                  Jaipur Wedding Atelier
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-ivory-200/90 leading-relaxed">
+                  Visit us for a private menu tasting and mandap design
+                  consultation with our planning directors.
+                </p>
+
+                <div className="mt-8 space-y-5">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-maroon-800 border border-champagne-400/35 text-marigold-300">
+                      <MapPin className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-marigold-300">
+                        Studio Address
+                      </h4>
+                      <p className="mt-1 text-sm text-ivory-100 leading-relaxed">
+                        Shop No B57, Ambedkar Nagar, Imli Phatak, Tonk Phatak,
+                        Jaipur, Rajasthan 302015
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-maroon-800 border border-champagne-400/35 text-marigold-300">
+                      <Phone className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-marigold-300">
+                        Direct Phone
+                      </h4>
+                      <a
+                        href="tel:+919785267056"
+                        className="mt-1 inline-block text-sm text-ivory-100 hover:text-marigold-300 transition-colors"
+                      >
+                        +91 97852 67056
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-maroon-800 border border-champagne-400/35 text-marigold-300">
+                      <Mail className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-marigold-300">
+                        Concierge Email
+                      </h4>
+                      <a
+                        href="mailto:info@mahimacaterers.com"
+                        className="mt-1 inline-block text-sm text-ivory-100 hover:text-marigold-300 transition-colors"
+                      >
+                        info@mahimacaterers.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-maroon-800 border border-champagne-400/35 text-marigold-300">
+                      <Clock className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-marigold-300">
+                        Hours
+                      </h4>
+                      <p className="mt-1 text-sm text-ivory-100">
+                        Daily: 10:00 AM &ndash; 8:00 PM IST
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Direct WhatsApp Button */}
+                <div className="mt-8">
+                  <a
+                    href={`https://wa.me/919785267056?text=${whatsappText}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white border border-emerald-200/30 shadow-sm hover:bg-emerald-600 transition-colors"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Instant WhatsApp Consultation</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="relative z-10 mt-8 pt-6 border-t border-champagne-400/30 flex items-center gap-3 text-xs text-marigold-200">
+                <Sparkles className="h-4 w-4 shrink-0 text-marigold-300" />
+                <span>
+                  Custom menu tastings &amp; palace site visits by appointment.
+                </span>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right Form Card */}
+          <Reveal direction="right" className="lg:col-span-7">
+            <div className="h-full rounded-3xl border-2 border-champagne-300/80 bg-white p-7 sm:p-9 shadow-royal">
+              {submitted ? (
+                <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 mb-5">
+                    <CheckCircle2 className="h-8 w-8" />
+                  </div>
+                  <p className="font-script text-3xl text-rani-600 mb-1">
+                    Dhanyavaad &amp; Warm Regards
+                  </p>
+                  <h3 className="font-serif text-3xl font-bold text-ink-900">
+                    Your Wedding Enquiry Is Received
+                  </h3>
+                  <p className="mt-3 max-w-md text-sm sm:text-base text-ink-500 leading-relaxed">
+                    Thank you,{" "}
+                    <span className="font-semibold text-maroon-900">
+                      {form.name || "valued guest"}
+                    </span>
+                    . Our wedding planning team will reach out within 24 hours
+                    to schedule your consultation and tasting.
+                  </p>
+                  <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={`https://wa.me/919785267056?text=${whatsappText}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-600 transition-colors"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Continue on WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForm(INITIAL_FORM);
+                        setSubmitted(false);
+                      }}
+                      className="rounded-full border border-champagne-400 bg-ivory-50 px-6 py-3 text-sm font-semibold text-maroon-900 hover:bg-marigold-50 transition-colors"
+                    >
+                      Send Another Enquiry
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form
+                  id="contactForm"
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                >
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 mb-2"
+                      >
+                        Full Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={handleChange}
+                        placeholder="Aarav & Ananya Sharma"
+                        className="w-full rounded-xl border border-champagne-300 bg-ivory-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-marigold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-300/60 transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 mb-2"
+                      >
+                        Email Address *
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={handleChange}
+                        placeholder="family@example.com"
+                        className="w-full rounded-xl border border-champagne-300 bg-ivory-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-marigold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-300/60 transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-3 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 mb-2"
+                      >
+                        Phone / WhatsApp *
+                      </label>
+                      <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        value={form.phone}
+                        onChange={handleChange}
+                        placeholder="+91 98765 43210"
+                        className="w-full rounded-xl border border-champagne-300 bg-ivory-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-marigold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-300/60 transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-guests"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 mb-2"
+                      >
+                        Estimated Guests
+                      </label>
+                      <input
+                        id="contact-guests"
+                        name="guestCount"
+                        type="text"
+                        value={form.guestCount}
+                        onChange={handleChange}
+                        placeholder="e.g. 300 - 500"
+                        className="w-full rounded-xl border border-champagne-300 bg-ivory-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-marigold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-300/60 transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-date"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 mb-2"
+                      >
+                        Preferred Date
+                      </label>
+                      <input
+                        id="contact-date"
+                        name="eventDate"
+                        type="date"
+                        value={form.eventDate}
+                        onChange={handleChange}
+                        className="w-full rounded-xl border border-champagne-300 bg-ivory-50/70 px-4 py-3 text-sm text-ink-900 focus:border-marigold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-300/60 transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-event-type"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 mb-2"
+                      >
+                        Function / Event Type *
+                      </label>
+                      <select
+                        id="contact-event-type"
+                        name="eventType"
+                        required
+                        value={form.eventType}
+                        onChange={handleChange}
+                        className="w-full rounded-xl border border-champagne-300 bg-ivory-50/70 px-4 py-3 text-sm text-ink-900 focus:border-marigold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-300/60 transition-all"
+                      >
+                        <option value="">Select Function / Event</option>
+                        <option value="wedding">
+                          Complete Wedding (Shubh Vivah)
+                        </option>
+                        <option value="pre-wedding">
+                          Roka / Haldi / Mehndi / Sangeet
+                        </option>
+                        <option value="reception">
+                          Grand Reception &amp; Dinner
+                        </option>
+                        <option value="corporate">Corporate Gala</option>
+                        <option value="other">
+                          Anniversary / Family Celebration
+                        </option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-package"
+                        className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 mb-2"
+                      >
+                        Wedding Suite
+                      </label>
+                      <select
+                        id="contact-package"
+                        name="packageInterest"
+                        value={form.packageInterest}
+                        onChange={handleChange}
+                        className="w-full rounded-xl border border-champagne-300 bg-ivory-50/70 px-4 py-3 text-sm text-ink-900 focus:border-marigold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-300/60 transition-all"
+                      >
+                        <option value="">Select Package (Optional)</option>
+                        <option value="Silver Package">Silver Package</option>
+                        <option value="Gold Package">Gold Package</option>
+                        <option value="Platinum Package">
+                          Platinum Package
+                        </option>
+                        <option value="Custom Bespoke">
+                          Custom Royal Proposal
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 mb-2"
+                    >
+                      Share Your Celebration Details *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows={4}
+                      required
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="Tell us about your venue in Jaipur or Rajasthan, functions (Haldi, Mehndi, Sangeet, Mandap), and culinary preferences..."
+                      className="w-full rounded-xl border border-champagne-300 bg-ivory-50/70 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-marigold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-300/60 transition-all resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="group w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-maroon-900 px-8 py-4 text-sm font-semibold tracking-wide text-ivory-50 border border-champagne-400/60 shadow-royal transition-all duration-300 hover:bg-sindoor-700 hover:-translate-y-0.5 disabled:opacity-60"
+                  >
+                    <span>
+                      {submitting
+                        ? "Sending Your Enquiry..."
+                        : "Request Wedding Proposal"}
+                    </span>
+                    <Send className="h-4 w-4 text-marigold-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </button>
+                </form>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
